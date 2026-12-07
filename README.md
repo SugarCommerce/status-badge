@@ -51,6 +51,9 @@ renderer per plugin: it holds the map.
 ```php
 $badges->render( 'pending', label: __( 'Awaiting payment', 'my-plugin' ) ); // your words
 $badges->render( 'risk_high', 'danger', __( 'High', 'my-plugin' ) );         // a type for one badge
+$badges->render( 'vip', 'info', 'VIP', [ 'class' => 'my-tag', 'title' => 'Spent over £1,000' ] );
+// `icon`: an icon's markup in place of the dot; `content`: markup in place of the word (a link).
+// Both are yours to escape.
 $badges->get_type( 'Refunded ' );   // 'danger': case and spaces do not matter, nor - against _
 $badges->is_danger( $status );      // also is_success(), is_warning(), is_info(), is_type()
 $badges->get_map();                 // every status it knows

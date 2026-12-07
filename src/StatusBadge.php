@@ -209,13 +209,20 @@ final readonly class StatusBadge {
 	/**
 	 * A status badge.
 	 *
-	 * @param string      $status The status (`completed`, `on-hold`).
-	 * @param string|null $type   A type for this badge only. One that does not exist is ignored.
-	 * @param string|null $label  What it says. The status, made readable, by default.
+	 * `$args` dresses one badge: `class` (more class names), `title` (a
+	 * tooltip), `icon` (an icon's markup, drawn in place of the dot, as a
+	 * renderer asked for glyphs draws its own) and `content` (markup said
+	 * in place of the label: a link, a word and a description for a screen
+	 * reader). Markup is the caller's, escaped by the caller.
+	 *
+	 * @param string               $status The status (`completed`, `on-hold`).
+	 * @param string|null          $type   A type for this badge only. One that does not exist is ignored.
+	 * @param string|null          $label  What it says. The status, made readable, by default.
+	 * @param array<string, mixed> $args   `class`, `title`, `icon`, `content`.
 	 *
 	 * @return string
 	 */
-	public function render( string $status, ?string $type = null, ?string $label = null ): string {
+	public function render( string $status, ?string $type = null, ?string $label = null, array $args = [] ): string {
 		$this->enqueue();
 
 		// A type the caller named has to be one that exists. It goes into a
@@ -225,12 +232,19 @@ final readonly class StatusBadge {
 		// mistake gets blamed on the data.
 		$type = null !== $type && in_array( $type, self::get_types(), true ) ? $type : $this->get_type( $status );
 
+		$icon    = (string) ( $args['icon'] ?? '' );
+		$class   = trim( (string) ( $args['class'] ?? '' ) );
+		$title   = trim( (string) ( $args['title'] ?? '' ) );
+		$content = (string) ( $args['content'] ?? '' );
+
 		return sprintf(
-			'<span class="wp-status-badge wp-status-badge--%s%s">%s%s</span>',
+			'<span class="wp-status-badge wp-status-badge--%s%s%s"%s>%s%s</span>',
 			esc_attr( $type ),
-			$this->icons ? ' wp-status-badge--icon' : '',
-			self::glyph( $type ),
-			esc_html( $label ?? self::format_label( $status ) )
+			$this->icons || '' !== $icon ? ' wp-status-badge--icon' : '',
+			'' !== $class ? ' ' . esc_attr( $class ) : '',
+			'' !== $title ? ' title="' . esc_attr( $title ) . '"' : '',
+			'' !== $icon ? $icon : self::glyph( $type ),
+			'' !== $content ? $content : esc_html( $label ?? self::format_label( $status ) )
 		);
 	}
 

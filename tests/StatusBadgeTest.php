@@ -180,6 +180,28 @@ final class StatusBadgeTest extends TestCase {
 	}
 
 	/**
+	 * One badge may carry more classes, a tooltip, an icon of its own in
+	 * place of the dot and markup in place of its word; all escaped but the
+	 * markup, which is the caller's.
+	 */
+	public function test_one_badge_is_dressed_by_its_arguments(): void {
+		$html = ( new StatusBadge() )->render(
+			'active',
+			null,
+			'Ignored',
+			[
+				'class'   => 'my-tag "x"',
+				'title'   => 'Said "on hover"',
+				'icon'    => '<svg class="mine"></svg>',
+				'content' => '<a href="#">Linked</a>',
+			]
+		);
+
+		$this->assertSame( '<span class="wp-status-badge wp-status-badge--success wp-status-badge--icon my-tag &quot;x&quot;" title="Said &quot;on hover&quot;"><svg class="mine"></svg><a href="#">Linked</a></span>', $html );
+		$this->assertStringStartsWith( '<span class="wp-status-badge wp-status-badge--success"><svg class="wp-status-badge__icon"', ( new StatusBadge() )->render( 'active', null, null, [ 'title' => '' ] ) );
+	}
+
+	/**
 	 * Every type has its own glyph, so a type never depends on colour alone.
 	 */
 	public function test_every_type_has_its_own_glyph(): void {
