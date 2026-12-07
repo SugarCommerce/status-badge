@@ -30,16 +30,36 @@ use SugarCommerce\Text\Text;
  *
  * The markup keeps the `wp-status-badge` classes it has always had, so a
  * plugin's own stylesheet that adjusts badges keeps working.
+ *
+ * @since 1.0.0
  */
 final readonly class StatusBadge {
 
 	/**
-	 * The badge types.
+	 * A green badge, for something done or in good order: `paid`, `active`.
 	 */
 	public const string SUCCESS = 'success';
+
+	/**
+	 * An amber badge, for something waiting on somebody: `pending`, `past_due`.
+	 */
 	public const string WARNING = 'warning';
+
+	/**
+	 * A red badge, for something that went wrong or was stopped: `failed`,
+	 * `refunded`.
+	 */
 	public const string DANGER = 'danger';
+
+	/**
+	 * A blue badge, for something under way or newly there: `running`, `new`.
+	 */
 	public const string INFO = 'info';
+
+	/**
+	 * The grey badge, for something set aside or unknown: `paused`,
+	 * `archived`; and any status with no type of its own.
+	 */
 	public const string DEFAULT = 'default';
 
 	/**
@@ -195,6 +215,7 @@ final readonly class StatusBadge {
 	 * @param bool                  $icons  Draw each badge's glyph in place of its dot
 	 *                                      (class `wp-status-badge--icon`). Never both:
 	 *                                      two marks before one word read as two things.
+	 * @since 1.0.0
 	 */
 	public function __construct( array $custom = [], bool $icons = false ) {
 		$custom      = array_change_key_case( $custom, CASE_LOWER );
@@ -221,6 +242,7 @@ final readonly class StatusBadge {
 	 * @param array<string, mixed> $args   `class`, `title`, `icon`, `content`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function render( string $status, ?string $type = null, ?string $label = null, array $args = [] ): string {
 		$this->enqueue();
@@ -255,6 +277,7 @@ final readonly class StatusBadge {
 	 * the head, or on a screen that draws badges in a script.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue(): void {
 		$handle = self::handle();
@@ -278,6 +301,7 @@ final readonly class StatusBadge {
 	 *
 	 * @return string `sugarcommerce-status-badge`, or e.g.
 	 *                `myplugin-vendor-sugarcommerce-status-badge` once prefixed.
+	 * @since 1.0.0
 	 */
 	public static function handle(): string {
 		return Assets::handle( __NAMESPACE__, 'status-badge' );
@@ -292,6 +316,7 @@ final readonly class StatusBadge {
 	 * @param string $status The status.
 	 *
 	 * @return string One of get_types(); default for a status nobody mapped.
+	 * @since 1.0.0
 	 */
 	public function get_type( string $status ): string {
 		$status = strtolower( trim( $status ) );
@@ -309,6 +334,7 @@ final readonly class StatusBadge {
 	 * @param string $type The type.
 	 *
 	 * @return string e.g. `heroicons-outline:check-circle`.
+	 * @since 1.0.0
 	 */
 	public function get_icon( string $type ): string {
 		return ( self::ICONS[ $type ] ?? self::ICONS[ self::DEFAULT ] )[0];
@@ -321,6 +347,7 @@ final readonly class StatusBadge {
 	 * @param string $type   The type.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_type( string $status, string $type ): bool {
 		return $this->get_type( $status ) === $type;
@@ -332,6 +359,7 @@ final readonly class StatusBadge {
 	 * @param string $status The status.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_success( string $status ): bool {
 		return $this->is_type( $status, self::SUCCESS );
@@ -343,6 +371,7 @@ final readonly class StatusBadge {
 	 * @param string $status The status.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_warning( string $status ): bool {
 		return $this->is_type( $status, self::WARNING );
@@ -354,6 +383,7 @@ final readonly class StatusBadge {
 	 * @param string $status The status.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_danger( string $status ): bool {
 		return $this->is_type( $status, self::DANGER );
@@ -365,6 +395,7 @@ final readonly class StatusBadge {
 	 * @param string $status The status.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_info( string $status ): bool {
 		return $this->is_type( $status, self::INFO );
@@ -374,6 +405,7 @@ final readonly class StatusBadge {
 	 * Every status this renderer knows, with its type.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public function get_map(): array {
 		return $this->map;
@@ -383,6 +415,7 @@ final readonly class StatusBadge {
 	 * The badge types.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public static function get_types(): array {
 		return [ self::SUCCESS, self::WARNING, self::DANGER, self::INFO, self::DEFAULT ];
@@ -398,6 +431,7 @@ final readonly class StatusBadge {
 	 * @param string $status The status.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function format_label( string $status ): string {
 		return Text::humanize( $status );
@@ -412,6 +446,7 @@ final readonly class StatusBadge {
 	 * @param string $type The type.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function glyph( string $type ): string {
 		return sprintf(
