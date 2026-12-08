@@ -232,14 +232,19 @@ final readonly class StatusBadge {
 	 *
 	 * `$args` dresses one badge: `class` (more class names), `title` (a
 	 * tooltip), `icon` (an icon's markup, drawn in place of the dot, as a
-	 * renderer asked for glyphs draws its own) and `content` (markup said
-	 * in place of the label: a link, a word and a description for a screen
-	 * reader). Markup is the caller's, escaped by the caller.
+	 * renderer asked for glyphs draws its own), `content` (markup said in
+	 * place of the label: a link, a word and a description for a screen
+	 * reader), `size` (`small`: a size down, for a badge beside a name in
+	 * a list row, which then makes the row no taller -- class
+	 * `wp-status-badge--small`) and `strong` (true: bold, with an edge of
+	 * its own colour, for a badge beside a title, where a panel's own
+	 * badge is drawn that way -- class `wp-status-badge--strong`). Markup
+	 * is the caller's, escaped by the caller.
 	 *
 	 * @param string               $status The status (`completed`, `on-hold`).
 	 * @param string|null          $type   A type for this badge only. One that does not exist is ignored.
 	 * @param string|null          $label  What it says. The status, made readable, by default.
-	 * @param array<string, mixed> $args   `class`, `title`, `icon`, `content`.
+	 * @param array<string, mixed> $args   `class`, `title`, `icon`, `content`, `size`, `strong`.
 	 *
 	 * @return string
 	 * @since 1.0.0
@@ -258,11 +263,14 @@ final readonly class StatusBadge {
 		$class   = trim( (string) ( $args['class'] ?? '' ) );
 		$title   = trim( (string) ( $args['title'] ?? '' ) );
 		$content = (string) ( $args['content'] ?? '' );
+		$variant = ( 'small' === ( $args['size'] ?? '' ) ? ' wp-status-badge--small' : '' )
+			. ( ! empty( $args['strong'] ) ? ' wp-status-badge--strong' : '' );
 
 		return sprintf(
-			'<span class="wp-status-badge wp-status-badge--%s%s%s"%s>%s%s</span>',
+			'<span class="wp-status-badge wp-status-badge--%s%s%s%s"%s>%s%s</span>',
 			esc_attr( $type ),
 			$this->icons || '' !== $icon ? ' wp-status-badge--icon' : '',
+			$variant,
 			'' !== $class ? ' ' . esc_attr( $class ) : '',
 			'' !== $title ? ' title="' . esc_attr( $title ) . '"' : '',
 			'' !== $icon ? $icon : self::glyph( $type ),

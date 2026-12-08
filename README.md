@@ -54,6 +54,8 @@ $badges->render( 'risk_high', 'danger', __( 'High', 'my-plugin' ) );         // 
 $badges->render( 'vip', 'info', 'VIP', [ 'class' => 'my-tag', 'title' => 'Spent over £1,000' ] );
 // `icon`: an icon's markup in place of the dot; `content`: markup in place of the word (a link).
 // Both are yours to escape.
+$badges->render( 'new', 'success', 'New', [ 'size' => 'small' ] );    // a size down, beside a name in a list row
+$badges->render( 'top', 'info', 'Top', [ 'strong' => true ] );        // bold and edged, beside a panel's title
 $badges->get_type( 'Refunded ' );   // 'danger': case and spaces do not matter, nor - against _
 $badges->is_danger( $status );      // also is_success(), is_warning(), is_info(), is_type()
 $badges->get_map();                 // every status it knows
