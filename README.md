@@ -92,7 +92,7 @@ Its handle (`Assets::handle()`) and URL come from `sugarcommerce/plugin`'s
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 
 ## License
 
