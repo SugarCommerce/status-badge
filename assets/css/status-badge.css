@@ -110,7 +110,7 @@
    badge of the full size made the row taller than its neighbours. The
    padding goes from the top and bottom into the line-height, so the badge
    is one line of the row's text high. */
-.wp-status-badge--small {
+.wp-status-badge-small {
 	gap: 4px;
 	padding-block: 0;
 	padding-inline: 5px 6px;
@@ -121,7 +121,7 @@
 /* Beside a title (`strong => true`): bold, with an edge of its own colour
    a quarter strength, as a panel draws the badge beside its own title --
    so the two read as one row of labels. */
-.wp-status-badge--strong {
+.wp-status-badge-strong {
 	border: 1px solid color-mix(in srgb, currentcolor 28%, transparent);
 	font-weight: 600;
 }

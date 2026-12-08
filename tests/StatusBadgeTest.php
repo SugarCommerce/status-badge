@@ -224,14 +224,14 @@ final class StatusBadgeTest extends TestCase {
 	public function test_a_badge_comes_small_or_strong(): void {
 		$badges = new StatusBadge();
 
-		$this->assertStringStartsWith( '<span class="wp-status-badge wp-status-badge--success wp-status-badge--small my-tag">', $badges->render( 'active', null, null, [ 'size' => 'small', 'class' => 'my-tag' ] ) );
-		$this->assertStringStartsWith( '<span class="wp-status-badge wp-status-badge--info wp-status-badge--strong">', $badges->render( 'x', 'info', null, [ 'strong' => true ] ) );
+		$this->assertStringStartsWith( '<span class="wp-status-badge wp-status-badge--success wp-status-badge-small my-tag">', $badges->render( 'active', null, null, [ 'size' => 'small', 'class' => 'my-tag' ] ) );
+		$this->assertStringStartsWith( '<span class="wp-status-badge wp-status-badge--info wp-status-badge-strong">', $badges->render( 'x', 'info', null, [ 'strong' => true ] ) );
 		$this->assertStringStartsWith( '<span class="wp-status-badge wp-status-badge--success">', $badges->render( 'active', null, null, [ 'size' => 'huge', 'strong' => false ] ) );
 
 		$css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/status-badge.css' );
 
-		$this->assertMatchesRegularExpression( '/\.wp-status-badge--small\s*\{[^}]*font-size:\s*11px;[^}]*line-height:\s*18px;/', $css );
-		$this->assertMatchesRegularExpression( '/\.wp-status-badge--strong\s*\{[^}]*border:\s*1px solid[^}]*font-weight:\s*600;/', $css );
+		$this->assertMatchesRegularExpression( '/\.wp-status-badge-small\s*\{[^}]*font-size:\s*11px;[^}]*line-height:\s*18px;/', $css );
+		$this->assertMatchesRegularExpression( '/\.wp-status-badge-strong\s*\{[^}]*border:\s*1px solid[^}]*font-weight:\s*600;/', $css );
 	}
 
 	/**

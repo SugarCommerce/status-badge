@@ -236,9 +236,9 @@ final readonly class StatusBadge {
 	 * place of the label: a link, a word and a description for a screen
 	 * reader), `size` (`small`: a size down, for a badge beside a name in
 	 * a list row, which then makes the row no taller -- class
-	 * `wp-status-badge--small`) and `strong` (true: bold, with an edge of
+	 * `wp-status-badge-small`) and `strong` (true: bold, with an edge of
 	 * its own colour, for a badge beside a title, where a panel's own
-	 * badge is drawn that way -- class `wp-status-badge--strong`). Markup
+	 * badge is drawn that way -- class `wp-status-badge-strong`). Markup
 	 * is the caller's, escaped by the caller.
 	 *
 	 * @param string               $status The status (`completed`, `on-hold`).
@@ -263,8 +263,8 @@ final readonly class StatusBadge {
 		$class   = trim( (string) ( $args['class'] ?? '' ) );
 		$title   = trim( (string) ( $args['title'] ?? '' ) );
 		$content = (string) ( $args['content'] ?? '' );
-		$variant = ( 'small' === ( $args['size'] ?? '' ) ? ' wp-status-badge--small' : '' )
-			. ( ! empty( $args['strong'] ) ? ' wp-status-badge--strong' : '' );
+		$variant = ( 'small' === ( $args['size'] ?? '' ) ? ' wp-status-badge-small' : '' )
+			. ( ! empty( $args['strong'] ) ? ' wp-status-badge-strong' : '' );
 
 		return sprintf(
 			'<span class="wp-status-badge wp-status-badge--%s%s%s%s"%s>%s%s</span>',
