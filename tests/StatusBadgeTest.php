@@ -202,6 +202,21 @@ final class StatusBadgeTest extends TestCase {
 	}
 
 	/**
+	 * A badge whose word is a link reads in the badge's colour, not the
+	 * admin's blue, and is underlined only when pointed at.
+	 */
+	public function test_a_link_in_a_badge_takes_its_colour(): void {
+		$html = ( new StatusBadge() )->render( 'x', 'info', 'Subscribed', [ 'content' => '<a href="#">Subscribed</a>' ] );
+
+		$this->assertStringContainsString( '<a href="#">Subscribed</a>', $html );
+
+		$css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/status-badge.css' );
+
+		$this->assertMatchesRegularExpression( '/\.wp-status-badge a\s*\{\s*color:\s*inherit;\s*text-decoration:\s*none;/', $css );
+		$this->assertMatchesRegularExpression( '/\.wp-status-badge a:hover,\s*\.wp-status-badge a:focus\s*\{\s*text-decoration:\s*underline;/', $css );
+	}
+
+	/**
 	 * A badge a size down for a list row, and a strong one for beside a
 	 * title, each a class of its own the stylesheet draws; anything else
 	 * asked for is the plain badge.

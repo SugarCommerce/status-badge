@@ -52,8 +52,8 @@ renderer per plugin: it holds the map.
 $badges->render( 'pending', label: __( 'Awaiting payment', 'my-plugin' ) ); // your words
 $badges->render( 'risk_high', 'danger', __( 'High', 'my-plugin' ) );         // a type for one badge
 $badges->render( 'vip', 'info', 'VIP', [ 'class' => 'my-tag', 'title' => 'Spent over £1,000' ] );
-// `icon`: an icon's markup in place of the dot; `content`: markup in place of the word (a link).
-// Both are yours to escape.
+// `icon`: an icon's markup in place of the dot; `content`: markup in place of the word (a link,
+// drawn in the badge's colour and underlined when pointed at). Both are yours to escape.
 $badges->render( 'new', 'success', 'New', [ 'size' => 'small' ] );    // a size down, beside a name in a list row
 $badges->render( 'top', 'info', 'Top', [ 'strong' => true ] );        // bold and edged, beside a panel's title
 $badges->get_type( 'Refunded ' );   // 'danger': case and spaces do not matter, nor - against _

@@ -126,6 +126,19 @@
 	font-weight: 600;
 }
 
+/* Its word as a link (`content`), to the record it is about: in the
+   badge's own colour, as the word would be, and underlined when pointed
+   at -- so it reads as the badge and still shows itself a way in. */
+.wp-status-badge a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wp-status-badge a:hover,
+.wp-status-badge a:focus {
+	text-decoration: underline;
+}
+
 /* Colour is not the only carrier — the label is a word — but in
    forced-colours mode the tints are dropped entirely, so
    the badge needs an edge to still read as one. */
