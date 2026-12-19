@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/status-badge",
-  "description": "A coloured pill for a status, with the colours already decided: completed is green, pending amber, failed red, in WordPress's own colours.",
+  "description": "Coloured status pills for the WordPress admin.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/status-badge",
