@@ -3,7 +3,7 @@
   "description": "Coloured status pills for the WordPress admin.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/status-badge",
+  "homepage": "https://github.com/SugarCommerce/status-badge",
   "authors": [
     {
       "name": "David Sherlock",
@@ -74,7 +74,7 @@
     "format:check": "phpcs --standard=phpcs-format.xml.dist"
   },
   "support": {
-    "issues": "https://github.com/sugarcommerce/status-badge/issues",
-    "source": "https://github.com/sugarcommerce/status-badge"
+    "issues": "https://github.com/SugarCommerce/status-badge/issues",
+    "source": "https://github.com/SugarCommerce/status-badge"
   }
 }
