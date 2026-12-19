@@ -31,14 +31,7 @@
   "repositories": [
     {
       "type": "path",
-      "url": "../plugin",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../text",
+      "url": "../*",
       "options": {
         "symlink": false
       }
